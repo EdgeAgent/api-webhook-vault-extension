@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API & Webhook Vault</title>
+    <link rel="stylesheet" href="css/popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <img src="icons/icon48.png" alt="API Vault" class="logo-icon">
+                <h1>API Vault</h1>
+            </div>
+            <div class="stats">
+                <span class="total-cost">$<span id="totalCost">0.00</span></span>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="apis">APIs</button>
+            <button class="tab-btn" data-tab="webhooks">Webhooks</button>
+            <button class="tab-btn" data-tab="analytics">Analytics</button>
+        </nav>
+
+        <!-- APIs Tab -->
+        <div class="tab-content active" id="apis-tab">
+            <div class="section-header">
+                <h2>API Keys</h2>
+                <button class="btn-primary" id="addApiBtn">+ Add API</button>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="apiSearch" placeholder="Search APIs..." class="search-input">
+            </div>
+
+            <div class="api-list" id="apiList">
+                <!-- API items will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Webhooks Tab -->
+        <div class="tab-content" id="webhooks-tab">
+            <div class="section-header">
+                <h2>Webhooks</h2>
+                <button class="btn-primary" id="addWebhookBtn">+ Add Webhook</button>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="webhookSearch" placeholder="Search webhooks..." class="search-input">
+            </div>
+
+            <div class="webhook-list" id="webhookList">
+                <!-- Webhook items will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div class="tab-content" id="analytics-tab">
+            <div class="analytics-grid">
+                <div class="stat-card">
+                    <h3>Total APIs</h3>
+                    <span class="stat-value" id="totalApis">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Webhooks</h3>
+                    <span class="stat-value" id="totalWebhooks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Monthly Cost</h3>
+                    <span class="stat-value">$<span id="monthlyCost">0.00</span></span>
+                </div>
+                <div class="stat-card">
+                    <h3>API Calls Today</h3>
+                    <span class="stat-value" id="callsToday">0</span>
+                </div>
+            </div>
+
+            <div class="usage-chart">
+                <h3>Usage Over Time</h3>
+                <canvas id="usageChart" width="300" height="150"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add API Modal -->
+    <div class="modal" id="apiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="apiModalTitle">Add API Key</h3>
+                <button class="close-btn" id="closeApiModal">&times;</button>
+            </div>
+            <form id="apiForm">
+                <div class="form-group">
+                    <label for="apiName">API Name</label>
+                    <input type="text" id="apiName" required>
+                </div>
+                <div class="form-group">
+                    <label for="apiKey">API Key</label>
+                    <input type="password" id="apiKey" required>
+                    <button type="button" class="toggle-visibility" id="toggleApiKey">👁️</button>
+                </div>
+                <div class="form-group">
+                    <label for="apiUrl">Base URL</label>
+                    <input type="url" id="apiUrl">
+                </div>
+                <div class="form-group">
+                    <label for="apiCost">Cost per 1K calls ($)</label>
+                    <input type="number" id="apiCost" step="0.01" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="apiDescription">Description</label>
+                    <textarea id="apiDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelApiBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save API</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Webhook Modal -->
+    <div class="modal" id="webhookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="webhookModalTitle">Add Webhook</h3>
+                <button class="close-btn" id="closeWebhookModal">&times;</button>
+            </div>
+            <form id="webhookForm">
+                <div class="form-group">
+                    <label for="webhookName">Webhook Name</label>
+                    <input type="text" id="webhookName" required>
+                </div>
+                <div class="form-group">
+                    <label for="webhookUrl">Webhook URL</label>
+                    <input type="url" id="webhookUrl" required>
+                </div>
+                <div class="form-group">
+                    <label for="webhookSecret">Secret Key</label>
+                    <input type="password" id="webhookSecret">
+                    <button type="button" class="toggle-visibility" id="toggleWebhookSecret">👁️</button>
+                </div>
+                <div class="form-group">
+                    <label for="webhookMethod">HTTP Method</label>
+                    <select id="webhookMethod">
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="PATCH">PATCH</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="webhookDescription">Description</label>
+                    <textarea id="webhookDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelWebhookBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Webhook</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/popup.js"></script>
+</body>
+</html>
